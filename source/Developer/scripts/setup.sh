@@ -4,7 +4,7 @@
 # (C) mk & hb
 #
 # Created: 2025.07.28
-# Updated: 2026.09.28
+# Updated: 2026.12.04
 #
 # Example test:
 #   if [ ! -e storectl.sh ]; then
@@ -16,6 +16,7 @@ MSG_HEADER="Creates symbolic links to Fiona scripts (sh, py, php)..."
 MSG_FOOTER="All links created..."
 MSG_SM_CREATED="symlink created..."
 MSG_SM_EXISTS="...symlink exists"
+MSG_SM_REPLACED="broken symlink replaced..."
 MSG_FILE_EXISTS="...file exists (not a symlink)"
 
 FIONA_VERSION='fiona_v20260518'
@@ -54,7 +55,14 @@ for file in "${files1[@]}"; do
     continue
   fi
 
-  if [[ -L "$file" ]]; then
+  if [[ -L "$file" && ! -e "$file" ]]; then
+    if [[ "$DRY_RUN" == "true" ]]; then
+        echo "*** [DRY-RUN] Would replace broken link: ln -sfn $source_file $file"
+    else
+        ln -sfn "$source_file" "$file"
+    fi
+    echo "*** $file: $MSG_SM_REPLACED"
+  elif [[ -L "$file" ]]; then
     echo "*** $file: $MSG_SM_EXISTS"
   elif [[ -e "$file" ]]; then
     echo "*** $file: $MSG_FILE_EXISTS"
@@ -84,7 +92,14 @@ for file in "${files2[@]}"; do
     continue
   fi
 
-  if [[ -L "$file" ]]; then
+  if [[ -L "$file" && ! -e "$file" ]]; then
+    if [[ "$DRY_RUN" == "true" ]]; then
+        echo "*** [DRY-RUN] Would replace broken link: ln -sfn $source_file $file"
+    else
+        ln -sfn "$source_file" "$file"
+    fi
+    echo "*** $file: $MSG_SM_REPLACED"
+  elif [[ -L "$file" ]]; then
     echo "*** $file: $MSG_SM_EXISTS"
   elif [[ -e "$file" ]]; then
     echo "*** $file: $MSG_FILE_EXISTS"
@@ -114,7 +129,14 @@ for file in "${files3[@]}"; do
     continue
   fi
 
-  if [[ -L "$file" ]]; then
+  if [[ -L "$file" && ! -e "$file" ]]; then
+    if [[ "$DRY_RUN" == "true" ]]; then
+        echo "*** [DRY-RUN] Would replace broken link: ln -sfn $source_file $file"
+    else
+        ln -sfn "$source_file" "$file"
+    fi
+    echo "*** $file: $MSG_SM_REPLACED"
+  elif [[ -L "$file" ]]; then
     echo "*** $file: $MSG_SM_EXISTS"
   elif [[ -e "$file" ]]; then
     echo "*** $file: $MSG_FILE_EXISTS"
@@ -148,7 +170,14 @@ for file in "${files4[@]}"; do
     continue
   fi
 
-  if [[ -L "$filename" ]]; then
+  if [[ -L "$filename" && ! -e "$filename" ]]; then
+    if [[ "$DRY_RUN" == "true" ]]; then
+        echo "*** [DRY-RUN] Would replace broken link: ln -sfn $source_file $filename"
+    else
+        ln -sfn "$source_file" "$filename"
+    fi
+    echo "*** $filename: $MSG_SM_REPLACED"
+  elif [[ -L "$filename" ]]; then
     echo "*** $filename: $MSG_SM_EXISTS"
   elif [[ -e "$filename" ]]; then
     echo "*** $filename: $MSG_FILE_EXISTS"
@@ -175,7 +204,14 @@ for file in "${files5[@]}"; do
     continue
   fi
 
-  if [[ -L "$file" ]]; then
+  if [[ -L "$file" && ! -e "$file" ]]; then
+    if [[ "$DRY_RUN" == "true" ]]; then
+        echo "*** [DRY-RUN] Would replace broken link: ln -sfn $source_file $file"
+    else
+        ln -sfn "$source_file" "$file"
+    fi
+    echo "*** $file: $MSG_SM_REPLACED"
+  elif [[ -L "$file" ]]; then
     echo "*** $file: $MSG_SM_EXISTS"
   elif [[ -e "$file" ]]; then
     echo "*** $file: $MSG_FILE_EXISTS"
