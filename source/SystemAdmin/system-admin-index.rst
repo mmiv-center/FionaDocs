@@ -18,13 +18,13 @@ Fiona administration will need to perform the following tasks
 Create a new project space
 ===========================
 
-A new project is created in the ``DataTransferProjects`` table (REDCap). The information in that form indicate how images are changed from clinical space into (pseudonymized) research space. For example incoming DICOM data can contains measurements (presentation state objects) and screenshots (secondary capture images). Some project would want to have such data removed and only transfer "raw data". The DataTransferProjects record will indicate these choices for each individual project. Fiona reads that information from DataTransferProjects when new images arrive.
+A new project is created in the ``DataTransferProjects`` table of the :term:`Clinical Data Management System (CDMS: REDCap or Clara) <CDMS>`. The information in that form indicate how images are changed from clinical space into (pseudonymized) research space. For example incoming DICOM data can contains measurements (presentation state objects) and screenshots (secondary capture images). Some project would want to have such data removed and only transfer "raw data". The DataTransferProjects record will indicate these choices for each individual project. Fiona reads that information from DataTransferProjects when new images arrive.
 
-Additionally to the record in DataTransferProjects a new project also receives a dedicated REDCap project with the same name as the record identifier in DataTransferProjects. This project is used to "design" the study layout. For example how many visits will be moved for each participant in the study. These REDCap "events" are read by Fiona and used to populate the "Assign" page (list of named visits).
+Additionally to the record in DataTransferProjects a new project also receives a dedicated CDMS project with the same name as the record identifier in DataTransferProjects. This project is used to "design" the study layout. For example how many visits will be moved for each participant in the study. These CDMS "events" are read by Fiona and used to populate the "Assign" page (list of named visits).
 
 .. note::
   
-  If the REDCap project is used by the researchers for collecting additional data some events might be non-imaging. Those events can be marked in the REDCap project and will not appear on the Fiona interface.
+  If the CDMS project is used by the researchers for collecting additional data some events might be non-imaging. Those events can be marked in the CDMS project and will not appear on the Fiona interface.
 
 Create a new API key for your admin user to access the project. Store that access key in the DataTransferProjects record for the project together with the project number.
 
@@ -35,14 +35,14 @@ Enable the project by setting the DataTransferProjects table entry for "Active P
 Provide access to new user
 ============================
 
-A new user needs access to PACS and a role assignment that allows them to see the image data there. No dedicated account is required on Fiona or REDCap. Such access is only provided if Fiona is used for automated data export (can also be done directly from PACS) or if REDCap is used by the project to collect additional research information.
+A new user needs access to PACS and a role assignment that allows them to see the image data there. No dedicated account is required on Fiona or in the CDMS. Such access is only provided if Fiona is used for automated data export (can also be done directly from PACS) or if the CDMS is used by the project to collect additional research information.
 
 Fix pseudonymization errors upon request
 ==========================================
 
-As DICOM data arrives randomly on Fiona based on other traffic on the network the research identify of a clinical dataset is cached in REDCap (project ``Incoming``). In case an assignment was done in error such cached information needs to be removed before data can be forwarded again to fix the issue.
+As DICOM data arrives randomly on Fiona based on other traffic on the network the research identify of a clinical dataset is cached in the CDMS (project ``Incoming``). In case an assignment was done in error such cached information needs to be removed before data can be forwarded again to fix the issue.
 
-Identify the study using the Incoming project on REDCap. Records are stored there by study instance uid. Each record will have a transfer request attached. Delete either the whole record or the transfer request. Secondarily remove the data from research PACS. This might involve 3 separate steps. First you need to pull the study from the PACS archive, next you need to reset the study to original (removes the archive copy) and lastly you can delete the study. These steps require special permissions on the PACS system.
+Identify the study using the Incoming project in the CDMS. Records are stored there by study instance uid. Each record will have a transfer request attached. Delete either the whole record or the transfer request. Secondarily remove the data from research PACS. This might involve 3 separate steps. First you need to pull the study from the PACS archive, next you need to reset the study to original (removes the archive copy) and lastly you can delete the study. These steps require special permissions on the PACS system.
 
 As a last step inform the user that he/she can start again sending the data to Fiona and use Assign to enter the correct research identity for that record.
 
@@ -56,7 +56,7 @@ Archive finished projects
 
 Project data can be assigned to a project space as long as the project is under a current institutional review board permission (REK). At the end of that period, after all data have been added to the project the "Active Project" checkbox in DataTransferProjects should be removed. This will remove the projects name from the Assign application on Fiona so no more data can be added.
 
-If the REDCap project is used for additional data capture it should also be moved to data analysis and archive state.
+If the CDMS project is used for additional data capture it should also be moved to data analysis and archive state.
 
 Such archiving should be done in communication with the researcher. They can request a offline version of their data - use the Fiona application "Export".
 
@@ -102,7 +102,7 @@ Logging
 
 Log information is stored in REDCap for data viewing, export, change, and delete operations specific to REDCap. Such information is stored in the relational database tables *redcap_log_event* and *redcap_log_view* and can be accessed using SQL as well as by using the REDCap log viewer. Please note that such logs are never removed from the system. Manual steps for log extraction and removal are described under yearly maintenance.
 
-Log information is also created by Fiona for system operations like receiving data, assigning project identity (both in REDCap and in Fiona) and data exports for TSD and as zip-files. Such log information is stored on disk (location /home/processing/logs/) under log-rotate rules (compression based on size). With Fiona system access they can be viewed using tools like multitail:
+Log information is also created by Fiona for system operations like receiving data, assigning project identity (both in the CDMS and in Fiona) and data exports for TSD and as zip-files. Such log information is stored on disk (location /home/processing/logs/) under log-rotate rules (compression based on size). With Fiona system access they can be viewed using tools like multitail:
 
 .. code-block:: bash
 

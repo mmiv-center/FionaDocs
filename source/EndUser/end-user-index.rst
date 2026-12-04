@@ -35,10 +35,10 @@ If you encounter any problems with applying for access, contact |admin_url|.
 
 
 
-Access to REDCap for structured data
+Access to structured data
 ---------------------------------------
 
-Our project uses |redcap-main_link| as an electronic data capture solution. Projects on the research information system can receive access to their REDCap project as well as access to the image data viewing (see next section).
+Structured data is stored in a :term:`Clinical Data Management System (CDMS: REDCap or Clara) <CDMS>`. Our project uses |redcap-main_link| as an electronic data capture solution. Projects on the research information system can receive access to their CDMS project as well as access to the image data viewing (see next section).
 
 
 
@@ -63,7 +63,7 @@ Submit data to the Research Information System
 =================================================
 
 
-**The Research Information System** (RIS) contains two components. First, image data is stored in the Sectra DMA Forskning - an image viewer with a vendor neutral archive (VNA). Second, all meta-data is stored in table format in an electronic data capture system REDCap, that is Fiona server on port 4444, (|fiona-redcap_url|). Sending image data will create the appropriate entries in |fiona-redcap_name|. Additional data collection instruments can be set up there and used to capture assessments, consent/assent and results from automated image processing. All image data is assigned to a project to allow for project specific data views for each research information user.
+**The Research Information System** (RIS) contains two components. First, image data is stored in the Sectra DMA Forskning - an image viewer with a vendor neutral archive (VNA). Second, all meta-data is stored in table format in the CDMS; in Bergen this is REDCap on the Fiona server, port 4444 (|fiona-redcap_url|). Sending image data will create the appropriate entries in |fiona-redcap_name|. Additional data collection instruments can be set up there and used to capture assessments, consent/assent and results from automated image processing. All image data is assigned to a project to allow for project specific data views for each research information user.
 
 The basic steps to submit data are:
 
@@ -135,9 +135,9 @@ The end-point for images is Fiona:
 - |fiona-local-ip_name|
 - Port: 11112
 
-Images that arrive at this endpoint are added to a quarantine system (Fiona, |fiona-redcap_url|) running the REDCap software. Automatic routing rules (stored in REDCap) are used to anonymize and forward the data to the image storage. If such routing has not been set up, the “Assign” application (see below) needs to be used to forward individual studies based on pre-existing patient ID lists.
+Images that arrive at this endpoint are added to a quarantine system (Fiona, |fiona-redcap_url|) that uses the CDMS. Automatic routing rules (stored in the CDMS) are used to anonymize and forward the data to the image storage. If such routing has not been set up, the “Assign” application (see below) needs to be used to forward individual studies based on pre-existing patient ID lists.
 
-From Sectra Production you can send image data to the endpoint “HBE Fiona”. Modality stations might also have the Fiona endpoint setup. If the data is already anonymized and has a de-identified PatientName/PatientID entry that indicates the project the Fiona system will attempt to de-identify (pseudonymization) further DICOM tags and forward the images to IDS7 (may take minutes). No further action is needed. If you suspect this did not work, see the corresponding section about the representation of transfers in REDCap.
+From Sectra Production you can send image data to the endpoint “HBE Fiona”. Modality stations might also have the Fiona endpoint setup. If the data is already anonymized and has a de-identified PatientName/PatientID entry that indicates the project the Fiona system will attempt to de-identify (pseudonymization) further DICOM tags and forward the images to IDS7 (may take minutes). No further action is needed. If you suspect this did not work, see the corresponding section about the representation of transfers in the CDMS.
 
 Image data that contains patient information cannot be automatically assigned to the appropriate project as there is only a single endpoint for Fiona shared by all projects. To assign participants correctly to projects and de-identified participant identifiers a user can perform the assignment to project, participant ID and event name in the :ref:`assign` web application.
 
@@ -161,7 +161,7 @@ Verification steps
 
 After data arrived at the research PACS a verification step should ensure that all images have been received at the quarantine on Fiona and have been forwarded to research PACS. This can be done by comparing the number of images on the sending station with the number of images in IDS7.
 
-Furthermore the import step will also attempt to de-identify secondary capture images with burned in image information. This process is fully automated and can result in false positive and occasionally false negative results. After a review of the data in IDS7 the user may decide which secondary image series are “safe” to exclude from the pixel rewriting on import. For example a secondary capture series from DTI may not contain any burned in names or identifying numbers or dates. Such image series can be removed in REDCap from further pixel anonymization.
+Furthermore the import step will also attempt to de-identify secondary capture images with burned in image information. This process is fully automated and can result in false positive and occasionally false negative results. After a review of the data in IDS7 the user may decide which secondary image series are “safe” to exclude from the pixel rewriting on import. For example a secondary capture series from DTI may not contain any burned in names or identifying numbers or dates. Such image series can be removed in the CDMS from further pixel anonymization.
 
 If the number of images on Fiona does not correspond to the number of images available on IDS7, try to resend them again from the modality station. The :ref:`assign` application will cache previous assignments and automatically forward such images to the research PACS using the previously defined project, patient identifier and event name.
 
@@ -383,7 +383,7 @@ REDCap is a tool for data collection. At the end of data capture projects using 
     
     End-of-project tracking for REDCap projects
 
-This process will be documented in the REDCap project tracking project “DataTransferProjects”, the project management tool with information on identity of the person requesting project removal and confirmations for all steps of the project removal process.
+This process will be documented in the CDMS project tracking project “DataTransferProjects”, the project management tool with information on identity of the person requesting project removal and confirmations for all steps of the project removal process.
 
 
 
@@ -401,7 +401,7 @@ Creating a project for your data is of course the first step. On the front page 
 Where does the data come from?
 ===============================
 
-Both clinical and research systems are provided as services inside the hospital system. Whereas the clinical system supports the day-to-day workflows for patient care its sister system for research provides data services on a research cohort level. For imaging data both systems receive data directly from clinical scanners and enrollment into research projects is used by the scanner operators to decide if data is send to both systems or to the research PACS only. Imaging data may also be imported from external media. Non-imaging data is captured in the research system using electronic data capture (EDC) in REDCap. Both the imaging system and the EDC secure access on the project level, provide anonymization procedures and access to the data using role based accounts. They support automated workflows for data analysis and data processing as well as data exchange with third parties.
+Both clinical and research systems are provided as services inside the hospital system. Whereas the clinical system supports the day-to-day workflows for patient care its sister system for research provides data services on a research cohort level. For imaging data both systems receive data directly from clinical scanners and enrollment into research projects is used by the scanner operators to decide if data is send to both systems or to the research PACS only. Imaging data may also be imported from external media. Non-imaging data is captured in the research system using electronic data capture (EDC) in the CDMS. Both the imaging system and the EDC secure access on the project level, provide anonymization procedures and access to the data using role based accounts. They support automated workflows for data analysis and data processing as well as data exchange with third parties.
 
 Best practices for project setup
 =================================

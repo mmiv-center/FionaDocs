@@ -2,6 +2,10 @@
 
 Daily log of work, grouped by task.
 
+## 2026-12-04
+
+- All sections: REDCap → CDMS. Glossary entry CDMS (REDCap in Bergen, Clara in Oslo); first use in End User, System Administration and Developer reads "Clinical Data Management System (CDMS: REDCap or Clara)" with a link to the glossary.
+
 ## 2026-11-19
 
 - End User: Export guide (`guides/export.rst`), "Secure download (email)": several recipients can now be separated with a semicolon (;) or a comma (,). The note now says that if any address is not from @helse-bergen.no or @ihelse.net, no e-mail is sent to any recipient. This follows the change in `createZipFileCmd.php`, which now checks every address, not only the last one.

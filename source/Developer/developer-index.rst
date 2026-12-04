@@ -34,12 +34,12 @@ Note: Fiona roles that start with "Project" are roles that are project specific.
 Adding Services to Fiona
 ************************
 
-This document describes the integration of AI algorithms and custom processing services with Fiona. The goal is to support automated data analysis on demand without data exports outside of secured systems. Processing result can be more image data, or structured information like measurements stored in REDCap.
+This document describes the integration of AI algorithms and custom processing services with Fiona. The goal is to support automated data analysis on demand without data exports outside of secured systems. Processing result can be more image data, or structured information like measurements stored in the :term:`Clinical Data Management System (CDMS: REDCap or Clara) <CDMS>`.
 
 Configuration Example
 =====================
 
-Services can be specific to a project or work across projects. Lets assume a simple service that extracts information from a structured report (DaTQUANT Report) and adds them to the REDCap structured storage for the project.
+Services can be specific to a project or work across projects. Lets assume a simple service that extracts information from a structured report (DaTQUANT Report) and adds them to the CDMS structured storage for the project.
 
 .. code-block:: json
 
@@ -53,7 +53,7 @@ Services can be specific to a project or work across projects. Lets assume a sim
 Integration Purpose
 ===================
 
-Integration of AI algorithms and processing services with PACS Sectra/IDS7. Any non-trivial services should be implemented as ``docker`` containers. This will allow the services not to interfere with each other or with the host system. To start such a service from Sectra's Patient History window, send the selected data (right-click → ``Send to Teleradiology Destination...``) to processing. The results will automatically appear in **REDCap**. Below are the integration steps for such a trivial setup.
+Integration of AI algorithms and processing services with PACS Sectra/IDS7. Any non-trivial services should be implemented as ``docker`` containers. This will allow the services not to interfere with each other or with the host system. To start such a service from Sectra's Patient History window, send the selected data (right-click → ``Send to Teleradiology Destination...``) to processing. The results will automatically appear in the **CDMS**. Below are the integration steps for such a trivial setup.
 
 Configuration Files
 ===================
@@ -125,7 +125,7 @@ Example stream configuration:
      ]
    }
 
-Here the extractDataFromAlgorithm.sh script (ommitted) will perform all the work of reading DICOM files in the provided location, extracting measures using dcmtk and of sending the resulting records to a REDCap project.
+Here the extractDataFromAlgorithm.sh script (ommitted) will perform all the work of reading DICOM files in the provided location, extracting measures using dcmtk and of sending the resulting records to a CDMS project.
 
 
 ``select_statements.json`` Configuration
@@ -173,9 +173,9 @@ Components
 #. :doc:`scripts/duplicateStudies` - Copies a study from one project to another in research PACS with a new PatientID and new UIDs
 #. :doc:`scripts/getAllPatients2` - Retrieves patient and study information from research PACS using findscu
 #. :doc:`scripts/heartbeat` - Checks DICOM service responsiveness and restarts failed components
-#. :doc:`scripts/parseAllPatients` - Parses patient data retrieved by getAllPatients2.sh and extracts study-level metadata for REDCap import
+#. :doc:`scripts/parseAllPatients` - Parses patient data retrieved by getAllPatients2.sh and extracts study-level metadata for CDMS import
 #. :doc:`scripts/populateAutoID` -  Generates automatic participant IDs for projects using pseudonymized identifiers
-#. :doc:`scripts/populateIncoming` - Processes incoming DICOM studies and creates metadata records in REDCap
+#. :doc:`scripts/populateIncoming` - Processes incoming DICOM studies and creates metadata records in the CDMS
 #. :doc:`scripts/populateProjects` - Populates individual research project databases with distributed data
 #. :doc:`scripts/processSingleFile3` - Extracts metadata from DICOM files and creates directory structures
 #. :doc:`scripts/process_tiff` - Converts whole slide imaging (WSI) files to DICOM format for pathology processing

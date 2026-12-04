@@ -22,11 +22,16 @@ Abbreviations
 
    API
       Application Programming Interface. A technical interface for scripts and programs, for
-      example the REDCap API used to export project data automatically.
+      example the :term:`CDMS` API used to export project data automatically.
 
    CDISC
       Clinical Data Interchange Standards Consortium. Organization that defines standard
       formats for clinical study data. REDCap can export a project in a CDISC format.
+
+   CDMS
+      Clinical Data Management System. The system that stores the project, participant and event
+      data used by Fiona. Depending on the site, this is REDCap (e.g. Bergen) or Clara (e.g.
+      Oslo). In this documentation, CDMS refers to either system.
 
    DICOM
       Digital Imaging and Communications in Medicine. The international standard for storing and
@@ -42,7 +47,7 @@ Abbreviations
 
    EDC
       Electronic Data Capture. Collection of study data in electronic forms, in Fiona done in
-      REDCap.
+      the :term:`CDMS`.
 
    EK
       Elektronisk kvalitetshåndbok. The electronic quality handbook of the hospital that contains
@@ -84,8 +89,8 @@ Abbreviations
       the RIS.
 
    RIS
-      Research Information System. The combination of the research PACS, REDCap and Fiona that
-      stores de-identified research data per project.
+      Research Information System. The combination of the research PACS, the :term:`CDMS` and
+      Fiona that stores de-identified research data per project.
 
    SAE
       Serious Adverse Event. An :term:`AE` that is life-threatening, requires hospitalization or
@@ -203,8 +208,8 @@ Terms
       the time between examinations correct.
 
    transfer request
-      The record in REDCap that tracks the forwarding of one imaging study from Fiona to the
-      research PACS.
+      The record in the :term:`CDMS` that tracks the forwarding of one imaging study from Fiona
+      to the research PACS.
 
    worklist
       A list of studies in IDS7. Static worklists ("Ny statisk arbeidsliste") can be used to
