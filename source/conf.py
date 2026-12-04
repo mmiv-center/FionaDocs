@@ -36,7 +36,7 @@ rst_prolog = generate_substitutions(config)
 # -- Project information for HTML ------------------------------------------
 
 project = 'Fiona Documentation'
-copyright = '2025-2026, Hauke Bartsch'
+copyright = '2025-2026, Hauke Bartsch, Marek Kociński'
 version = '0.1'
 author = 'Hauke Bartsch, Marek Kociński, Line Nigardsøy Lie'
 
