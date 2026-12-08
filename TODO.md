@@ -21,3 +21,18 @@
 
 ### Add Migrate to "Specialized applications"
 - Banner `fiona-analiza/Landing-page-20261001/migrate.png` (144 DPI) → `source/_static/migrate.png` + description in `source/EndUser/end-user-index.rst`; plan SystemAdmin and Developer parts.
+
+### Figures and diagrams
+- English figures; add login diagrams, `createZipFileCmd.php`, `infoForThisStudy.php`.
+
+### Docker containers
+- Describe the Docker container work done with Ingrid.
+
+### Update module docs
+- Update Exports/Assign modules, individual blocks and block diagrams.
+
+### RewritePixel v2
+- Add a description of RewritePixel v2 to the docs and the FAQ page.
+
+### PACS tutorial
+- Example/tutorial: how to send data from PACS to Fiona.
